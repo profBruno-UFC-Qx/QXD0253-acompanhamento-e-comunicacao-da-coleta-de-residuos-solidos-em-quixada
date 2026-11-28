@@ -16,7 +16,7 @@
       "inversedBy": "coletas"
     },
     "data": { "type": "date", "required": true },
-    "status": {
+    "status_coleta": {
       "type": "enumeration",
       "enum": ["agendada", "em_andamento", "concluida", "cancelada"],
       "default": "agendada",

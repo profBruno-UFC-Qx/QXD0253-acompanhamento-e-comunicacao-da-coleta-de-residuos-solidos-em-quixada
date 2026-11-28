@@ -499,7 +499,7 @@ export interface ApiColetaColeta extends Struct.CollectionTypeSchema {
     observacao: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
     regiao: Schema.Attribute.Relation<'manyToOne', 'api::regiao.regiao'>;
-    status: Schema.Attribute.Enumeration<
+    status_coleta: Schema.Attribute.Enumeration<
       ['agendada', 'em_andamento', 'concluida', 'cancelada']
     > &
       Schema.Attribute.Required &
