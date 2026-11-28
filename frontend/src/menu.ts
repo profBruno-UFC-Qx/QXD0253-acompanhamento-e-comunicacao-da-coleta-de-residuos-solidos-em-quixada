@@ -22,5 +22,5 @@ if (logado()) {
 
 btnSair.addEventListener('click', () => {
     sair();
-    window.location.href = 'index.html';
+    window.location.href = 'login.html';
 });
