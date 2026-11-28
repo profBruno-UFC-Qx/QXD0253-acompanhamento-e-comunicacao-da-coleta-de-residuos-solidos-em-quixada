@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coleta de Lixo de Quixadá</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-inicial">
+    <header>
+        <h1>Coleta de Lixo de Quixadá</h1>
+        <nav>
+            <a href="login.html" id="entrar">Entrar</a>
+            <a href="avisos.html" id="avisos" hidden>Avisos</a>
+            <a href="admin.html" id="admin" hidden>Administração</a>
+            <a href="coletor.html" id="coletor" hidden>Coletor</a>
+            <button id="sair" type="button" hidden>Sair</button>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Bem-vindo!</h2>
+        <p>Consulte os dias e horários da coleta de lixo na sua região.</p>
+
+        <section class="painel">
+            <h2>Cronograma de coleta</h2>
+            
+            <label for="regiao">Escolha sua região</label>
+            <select id="regiao">
+                <option value="">Selecione sua região</option>
+            </select>
+
+            <p id="msg"></p>
+
+            <table id="tabela">
+                <thead>
+                    <tr>
+                        <th>Dia da semana</th>
+                        <th>Horário</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo"></tbody>
+            </table>
+        </section>
+
+        <section class="painel">
+            <h2>Onde está o caminhão?</h2>
+            <p id="msg-caminhao"></p>
+            <div id="coletas"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Coleta de Lixo de Quixadá</p>
+    </footer>
+
+    <script type="module" src="dist/cronograma.js"></script>
+    <script type="module" src="dist/localizacao.js"></script>
+    <script type="module" src="dist/menu.js"></script>
+</body>
+</html>
