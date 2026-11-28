@@ -1,12 +1,139 @@
 :root {
-  --bs-body-bg: #F4F7F5;
-  --bs-success: #1B7F4B;
-  --bs-success-rgb: 27, 127, 75;
-  --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+    --bs-body-font-family: 'Nunito', system-ui, sans-serif;
 }
-.btn-success {
-  --bs-btn-bg: #1B7F4B;
-  --bs-btn-border-color: #1B7F4B;
-  --bs-btn-hover-bg: #14603A;
-  --bs-btn-hover-border-color: #14603A;
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', system-ui, sans-serif;
+    font-weight: 800;
+}
+
+#coletor-title {
+    padding: 10px;
+}
+
+.pagina-inicial {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f3f6f4;
+    color: #1f2d27;
+}
+
+.pagina-inicial * {
+    box-sizing: border-box;
+}
+
+.pagina-inicial header {
+    background: #2e7d32;
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagina-inicial header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.pagina-inicial header a {
+    background: white;
+    color: #2e7d32;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.pagina-inicial main {
+    max-width: 720px;
+    margin: auto;
+    padding: 16px;
+}
+
+.pagina-inicial .painel {
+    background: white;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.painel h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.pagina-inicial label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.pagina-inicial select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #b5c4bb;
+    border-radius: 6px;
+}
+
+.pagina-inicial table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    display: none;
+}
+
+.pagina-inicial th,
+.pagina-inicial td {
+    border: 1px solid #b5c4bb;
+    padding: 10px;
+    text-align: left;
+}
+
+.pagina-inicial th {
+    background: #e8f5e9;
+}
+
+.pagina-inicial .erro {
+    color: #b71c1c;
+}
+
+.pagina-inicial .coleta {
+    border: 1px solid #b5c4bb;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.pagina-inicial .coleta a {
+    color: #2e7d32;
+}
+
+.pagina-inicial footer {
+    text-align: center;
+    padding: 16px;
+    color: #52635a;
+}
+
+.pagina-inicial header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagina-inicial header button {
+    background: white;
+    color: #2e7d32;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pagina-inicial [hidden] {
+    display: none;
 }
