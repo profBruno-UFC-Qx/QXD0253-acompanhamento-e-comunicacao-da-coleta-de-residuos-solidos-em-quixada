@@ -1,8 +1,9 @@
 // Pessoa 1: tela do coletor (iniciar e encerrar coleta, enviar posição)
-import {exigirPapel , usuario} from './auth.js';
+import {exigirPapel , usuario , sair} from './auth.js';
 import {chamarAPI} from './api.js';
 const main = document.querySelector('main');
 const iniciarColetaBtn = document.getElementById('iniciar-coleta') as HTMLButtonElement;
+const btn = document.getElementById('sair') as HTMLButtonElement;
 
 
 const Vlogin = exigirPapel('Coletor');
@@ -48,4 +49,12 @@ async function carregarRegioes (): Promise<void>{
 
   
 }
+
+btn.addEventListener('click', () => {
+  if(sair()){
+    window.location.href = 'login.html';
+  }
+
+});
+
 
