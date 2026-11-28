@@ -39,6 +39,7 @@ async function carregarRegioes (): Promise<void>{
 
         const mensagem = document.createElement('p') as HTMLParagraphElement;
         mensagem.textContent = ` ${error}`;
+        mensagem.className = 'text-danger mt-3 text-center';
        if(main){
          main.appendChild(mensagem);
        }

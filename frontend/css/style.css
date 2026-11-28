@@ -1,3 +1,12 @@
+:root {
+  --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+}
+
 #coletor-title{
     padding: 10px;
 }
