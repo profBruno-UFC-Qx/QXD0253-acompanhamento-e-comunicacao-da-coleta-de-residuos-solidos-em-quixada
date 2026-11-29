@@ -1,10 +1,12 @@
 // Pessoa 1: tela do coletor (iniciar e encerrar coleta, enviar posição)
 import {exigirPapel , usuario , sair} from './auth.js';
 import {chamarAPI} from './api.js';
-const main = document.querySelector('main');
 const iniciarColetaBtn = document.getElementById('iniciar-coleta') as HTMLButtonElement;
-const btn = document.getElementById('sair') as HTMLButtonElement;
-
+const botaoSair = document.getElementById('sair') as HTMLButtonElement;
+const mensagem = document.getElementById('mensagem') as HTMLParagraphElement;
+const select = document.getElementById('bairros') as HTMLSelectElement;
+let coletaId: string | null = null;
+let watchId: number | null = null;
 
 const Vlogin = exigirPapel('Coletor');
 
@@ -38,23 +40,52 @@ async function carregarRegioes (): Promise<void>{
     }
     catch (error){
 
-        const mensagem = document.createElement('p') as HTMLParagraphElement;
-        mensagem.textContent = ` ${error}`;
-        mensagem.className = 'text-danger mt-3 text-center';
-       if(main){
-         main.appendChild(mensagem);
-       }
+       mostrarMensagem(error instanceof Error ? error.message : 'Erro desconhecido');
+      
        
     }
 
   
 }
+function mostrarMensagem(texto: string) {
+  mensagem.textContent = texto;
+}
 
-btn.addEventListener('click', () => {
+botaoSair.addEventListener('click', () => {
   if(sair()){
     window.location.href = 'login.html';
   }
 
 });
+function posicaoAtual(posicao: GeolocationPosition): void {
+const latitude = posicao.coords.latitude;
+const longitude = posicao.coords.longitude;
+
+console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+}
+
+function iniciarColeta():void{
 
 
+try{
+  if (navigator.geolocation){
+   
+  }
+
+
+} catch (error){
+
+}
+
+
+
+}
+
+iniciarColetaBtn.addEventListener('click', () => {
+
+  const watchId = navigator.geolocation.watchPosition((position) => {
+    posicaoAtual(position);
+  });
+  
+
+});
