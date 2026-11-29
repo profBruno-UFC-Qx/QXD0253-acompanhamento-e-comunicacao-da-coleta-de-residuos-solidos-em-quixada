@@ -7,6 +7,7 @@ const mensagem = document.getElementById('mensagem') as HTMLParagraphElement;
 const select = document.getElementById('bairros') as HTMLSelectElement;
 let coletaId: string | null = null;
 let watchId: number | null = null;
+let ultimoEnvio = 0;
 
 
 const Vlogin = exigirPapel('Coletor');
@@ -66,6 +67,10 @@ function pararGps(): void {
 }
 
 async function posicaoAtual(posicao: GeolocationPosition): Promise <void> {
+if (coletaId === null) return;
+if (Date.now() - ultimoEnvio < 10000) return;
+ultimoEnvio = Date.now();
+
 const latitude = posicao.coords.latitude;
 const longitude = posicao.coords.longitude;
 
