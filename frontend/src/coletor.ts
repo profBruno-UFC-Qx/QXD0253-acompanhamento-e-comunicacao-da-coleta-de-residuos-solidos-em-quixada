@@ -155,3 +155,12 @@ async function encerrarColeta(): Promise<void> {
 
 
 }
+
+botaoSair.addEventListener('click', async () => {
+  if (coletaId !== null) {
+    await encerrarColeta();
+  }
+  if (sair()) {
+    window.location.href = 'login.html';
+  }
+});
