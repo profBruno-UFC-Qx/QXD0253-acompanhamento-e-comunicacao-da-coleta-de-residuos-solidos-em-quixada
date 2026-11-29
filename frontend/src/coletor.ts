@@ -1,5 +1,5 @@
 // Pessoa 1: tela do coletor (iniciar e encerrar coleta, enviar posição)
-import {exigirPapel , usuario , sair} from './auth.js';
+import {exigirPapel , usuario , sair , logado } from './auth.js';
 import {chamarAPI} from './api.js';
 const iniciarColetaBtn = document.getElementById('iniciar-coleta') as HTMLButtonElement;
 const botaoSair = document.getElementById('sair') as HTMLButtonElement;
@@ -7,6 +7,7 @@ const mensagem = document.getElementById('mensagem') as HTMLParagraphElement;
 const select = document.getElementById('bairros') as HTMLSelectElement;
 let coletaId: string | null = null;
 let watchId: number | null = null;
+
 
 const Vlogin = exigirPapel('Coletor');
 
@@ -27,7 +28,7 @@ if (Vlogin){
 async function carregarRegioes (): Promise<void>{
  
     try {
-        const select = document.getElementById('bairros') as HTMLSelectElement;
+       
         const regioes =  await chamarAPI('/regioes');
         for (const regiao of regioes.data){
             const option = document.createElement('option');
@@ -51,41 +52,90 @@ function mostrarMensagem(texto: string) {
   mensagem.textContent = texto;
 }
 
+function atualizarTela(emAndamento: boolean): void {
+  iniciarColetaBtn.textContent = emAndamento ? 'Encerrar Coleta' : 'Iniciar Coleta';
+  iniciarColetaBtn.className = emAndamento ? 'btn btn-danger btn-lg' : 'btn btn-success btn-lg';
+  select.disabled = emAndamento;
+}
+
+function pararGps(): void {
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+  }
+}
+
 botaoSair.addEventListener('click', () => {
   if(sair()){
     window.location.href = 'login.html';
   }
 
 });
-function posicaoAtual(posicao: GeolocationPosition): void {
+async function posicaoAtual(posicao: GeolocationPosition): Promise <void> {
 const latitude = posicao.coords.latitude;
 const longitude = posicao.coords.longitude;
 
-console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+try{
+  await chamarAPI(`/coletas/${coletaId}`, 'PUT', { data: {latitude, longitude} });
+  
+
+}catch (error){
+  if (!logado()) {        
+      pararGps();
+      window.location.href = 'login.html';
+      return;
+    }
+    mostrarMensagem(error instanceof Error ? error.message : 'Erro ao enviar posição');
+
 }
 
-function iniciarColeta():void{
+}
 
+async function iniciarColeta():Promise<void> {
+  try 
+  {
+    if (select.value === '') {
+      mostrarMensagem('Escolha um bairro.');
+      return;
+    }
+    if (!navigator.geolocation) {
+      mostrarMensagem('Seu navegador não tem GPS.');
+      return;
+    }
+    iniciarColetaBtn.disabled = true;
 
-try{
-  if (navigator.geolocation){
+    const resposta = await chamarAPI('/coletas', 'POST', {
+      data: { regiao: select.value, data: new Date().toISOString().slice(0, 10), status_coleta: 'em_andamento' }
+    });
+    coletaId = resposta.data.documentId;
+    
+      watchId = navigator.geolocation.watchPosition((position) => {
+     posicaoAtual(position);
+  });
    
+
+    atualizarTela(true);
+    mostrarMensagem('');
+  }
+  catch (error)
+  {
+    mostrarMensagem(error instanceof Error ? error.message : 'Erro desconhecido');
   }
 
-
-} catch (error){
-
 }
 
-
-
-}
 
 iniciarColetaBtn.addEventListener('click', () => {
 
-  const watchId = navigator.geolocation.watchPosition((position) => {
-    posicaoAtual(position);
-  });
+  if (coletaId === null) {
+    iniciarColeta();
+  } else {
+    encerrarColeta();
+  }
   
 
 });
+
+async function encerrarColeta(): Promise<void> {
+  // TODO
+}
