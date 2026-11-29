@@ -137,5 +137,15 @@ iniciarColetaBtn.addEventListener('click', () => {
 });
 
 async function encerrarColeta(): Promise<void> {
-  // TODO
+  iniciarColetaBtn.disabled = true;
+  try{
+
+  }catch(error){
+
+
+  }finally{
+    
+  }
+
+
 }
