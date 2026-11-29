@@ -139,12 +139,18 @@ iniciarColetaBtn.addEventListener('click', () => {
 async function encerrarColeta(): Promise<void> {
   iniciarColetaBtn.disabled = true;
   try{
+    pararGps();
+    await chamarAPI(`/coletas/${coletaId}`, 'PUT', { data: { status_coleta: 'concluida' } });
+    coletaId = null;
+    atualizarTela(false);
+    mostrarMensagem('Coleta encerrada.');
 
   }catch(error){
+       mostrarMensagem(error instanceof Error ? error.message : 'Erro ao encerrar');
 
 
   }finally{
-    
+     iniciarColetaBtn.disabled = false;
   }
 
 
