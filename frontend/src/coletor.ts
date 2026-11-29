@@ -65,12 +65,6 @@ function pararGps(): void {
   }
 }
 
-botaoSair.addEventListener('click', () => {
-  if(sair()){
-    window.location.href = 'login.html';
-  }
-
-});
 async function posicaoAtual(posicao: GeolocationPosition): Promise <void> {
 const latitude = posicao.coords.latitude;
 const longitude = posicao.coords.longitude;
@@ -109,9 +103,10 @@ async function iniciarColeta():Promise<void> {
     });
     coletaId = resposta.data.documentId;
     
-      watchId = navigator.geolocation.watchPosition((position) => {
-     posicaoAtual(position);
-  });
+    watchId = navigator.geolocation.watchPosition( (position) => { posicaoAtual(position); }, () => {
+        mostrarMensagem('Não foi possível obter a localização. Permita o acesso ao GPS.');
+      }
+    );
    
 
     atualizarTela(true);
@@ -120,6 +115,8 @@ async function iniciarColeta():Promise<void> {
   catch (error)
   {
     mostrarMensagem(error instanceof Error ? error.message : 'Erro desconhecido');
+  } finally {
+    iniciarColetaBtn.disabled = false;
   }
 
 }
