@@ -65,6 +65,16 @@ export async function criarAviso(novo: NovoAviso): Promise<void> {
   await chamarAPI("/avisos?status=published", "POST", { data });
 }
 
+export async function atualizarAviso(documentId: string, dados: NovoAviso): Promise<void> {
+  const data = {
+    titulo: dados.titulo,
+    mensagem: dados.mensagem,
+    geral: dados.geral,
+    regiao: dados.geral ? null : dados.regiaoDocumentId,
+  };
+  await chamarAPI(`/avisos/${encodeURIComponent(documentId)}?status=published`, "PUT", { data });
+}
+
 export async function apagarAviso(documentId: string): Promise<void> {
   // Strapi 5 usa o documentId (texto) na URL, não o id numérico.
   await chamarAPI(`/avisos/${encodeURIComponent(documentId)}`, "DELETE");

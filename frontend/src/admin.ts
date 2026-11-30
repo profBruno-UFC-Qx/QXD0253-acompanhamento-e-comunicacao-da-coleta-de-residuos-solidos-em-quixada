@@ -1,7 +1,7 @@
 // tela do administrador (criar e apagar avisos)
 import { exigirPapel, logado, temPapel, sair } from "./auth.js";
 import {
-  listarAvisos, listarRegioes, criarAviso, apagarAviso, mensagemDeErro, Aviso,
+  listarAvisos, listarRegioes, criarAviso, atualizarAviso, apagarAviso, mensagemDeErro, Aviso,
 } from "./avisos-service.js";
 
 const PAPEL_ADMIN = "Administrador";
@@ -13,9 +13,11 @@ const mensagem = document.getElementById("mensagem") as HTMLTextAreaElement;
 const geral = document.getElementById("geral") as HTMLInputElement;
 const regiao = document.getElementById("regiao") as HTMLSelectElement;
 const btnSalvar = document.getElementById("btn-salvar") as HTMLButtonElement;
+const btnCancelarEdicao = document.getElementById("btn-cancelar-edicao") as HTMLButtonElement;
 const listaEl = document.getElementById("lista-avisos") as HTMLUListElement;
 const btnSair = document.getElementById("btn-sair") as HTMLButtonElement;
 const conteudo = document.getElementById("conteudo") as HTMLElement;
+let avisoEmEdicao: string | null = null;
 
 function mostrarStatus(msg: string, tipo: "erro" | "info" | "ok"): void {
   statusEl.textContent = msg; // textContent: nunca innerHTML
@@ -39,6 +41,28 @@ function criar(tag: string, classe: string, texto: string): HTMLElement {
   return e;
 }
 
+function cancelarEdicaoAviso(): void {
+  avisoEmEdicao = null;
+  form.reset();
+  regiao.disabled = false;
+  btnSalvar.textContent = "Publicar aviso";
+  btnCancelarEdicao.hidden = true;
+}
+
+function iniciarEdicaoAviso(aviso: Aviso): void {
+  avisoEmEdicao = aviso.documentId;
+  titulo.value = aviso.titulo;
+  mensagem.value = aviso.mensagem;
+  geral.checked = aviso.geral;
+  regiao.value = aviso.geral ? "" : aviso.regiao?.documentId ?? "";
+  regiao.disabled = aviso.geral;
+  btnSalvar.textContent = "Salvar alterações";
+  btnCancelarEdicao.hidden = false;
+  mostrarStatus("", "info");
+  form.scrollIntoView({ behavior: "smooth", block: "center" });
+  titulo.focus();
+}
+
 function renderizar(avisos: Aviso[]): void {
   listaEl.replaceChildren();
   if (avisos.length === 0) {
@@ -57,6 +81,11 @@ function renderizar(avisos: Aviso[]): void {
       criar("span", a.geral ? "tag tag-geral" : "tag", a.geral ? "Geral" : a.regiao?.nome ?? "Região")
     );
 
+    const btnEditar = criar("button", "btn", "Editar") as HTMLButtonElement;
+    btnEditar.type = "button";
+    btnEditar.addEventListener("click", () => iniciarEdicaoAviso(a));
+    rodape.appendChild(btnEditar);
+
     const btn = criar("button", "btn btn-perigo", "Apagar") as HTMLButtonElement;
     btn.type = "button";
     btn.addEventListener("click", async () => {
@@ -64,6 +93,7 @@ function renderizar(avisos: Aviso[]): void {
       btn.disabled = true;
       try {
         await apagarAviso(a.documentId);
+        if (avisoEmEdicao === a.documentId) cancelarEdicaoAviso();
         mostrarStatus("Aviso apagado.", "ok");
         await recarregarLista();
       } catch (e) {
@@ -99,22 +129,35 @@ form.addEventListener("submit", async (ev) => {
     return;
   }
   btnSalvar.disabled = true;
+  btnCancelarEdicao.disabled = true;
   try {
-    await criarAviso({
+    const dados = {
       titulo: t,
       mensagem: m,
       geral: geral.checked,
       regiaoDocumentId: geral.checked ? null : regiao.value,
-    });
-    form.reset();
-    regiao.disabled = false;
-    mostrarStatus("Aviso criado com sucesso.", "ok");
+    };
+    if (avisoEmEdicao === null) {
+      await criarAviso(dados);
+      cancelarEdicaoAviso();
+      mostrarStatus("Aviso criado com sucesso.", "ok");
+    } else {
+      await atualizarAviso(avisoEmEdicao, dados);
+      cancelarEdicaoAviso();
+      mostrarStatus("Aviso atualizado com sucesso.", "ok");
+    }
     await recarregarLista();
   } catch (e) {
     tratarErro(e);
   } finally {
     btnSalvar.disabled = false;
+    btnCancelarEdicao.disabled = false;
   }
+});
+
+btnCancelarEdicao.addEventListener("click", () => {
+  cancelarEdicaoAviso();
+  mostrarStatus("", "info");
 });
 
 btnSair.addEventListener("click", () => {
