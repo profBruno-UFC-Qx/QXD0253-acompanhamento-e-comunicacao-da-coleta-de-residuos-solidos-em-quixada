@@ -97,6 +97,15 @@ textarea {
   border: 1px solid #fff;
 }
 
+#regiao-form {
+  margin-bottom: 16px;
+}
+
+#regiao-salvar {
+  margin-top: 12px;
+  margin-right: 12px;
+}
+
 .btn-perigo {
   background: #c62828;
   padding: 6px 12px;
@@ -135,6 +144,10 @@ ul {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+#lista-avisos {
+  margin-top: 12px;
 }
 
 .card {
