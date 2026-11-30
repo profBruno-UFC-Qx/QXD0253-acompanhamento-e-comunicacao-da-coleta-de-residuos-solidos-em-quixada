@@ -13,7 +13,7 @@ const mensagem = document.getElementById("mensagem") as HTMLTextAreaElement;
 const geral = document.getElementById("geral") as HTMLInputElement;
 const regiao = document.getElementById("regiao") as HTMLSelectElement;
 const btnSalvar = document.getElementById("btn-salvar") as HTMLButtonElement;
-const btnCancelarEdicao = document.getElementById("btn-cancelar-edicao") as HTMLButtonElement;
+const btnCancelar = document.getElementById("btn-cancelar") as HTMLButtonElement;
 const listaEl = document.getElementById("lista-avisos") as HTMLUListElement;
 const btnSair = document.getElementById("btn-sair") as HTMLButtonElement;
 const conteudo = document.getElementById("conteudo") as HTMLElement;
@@ -41,15 +41,15 @@ function criar(tag: string, classe: string, texto: string): HTMLElement {
   return e;
 }
 
-function cancelarEdicaoAviso(): void {
+function cancelarEdicao(): void {
   avisoEmEdicao = null;
   form.reset();
   regiao.disabled = false;
   btnSalvar.textContent = "Publicar aviso";
-  btnCancelarEdicao.hidden = true;
+  btnCancelar.hidden = true;
 }
 
-function iniciarEdicaoAviso(aviso: Aviso): void {
+function iniciarEdicao(aviso: Aviso): void {
   avisoEmEdicao = aviso.documentId;
   titulo.value = aviso.titulo;
   mensagem.value = aviso.mensagem;
@@ -57,7 +57,7 @@ function iniciarEdicaoAviso(aviso: Aviso): void {
   regiao.value = aviso.geral ? "" : aviso.regiao?.documentId ?? "";
   regiao.disabled = aviso.geral;
   btnSalvar.textContent = "Salvar alterações";
-  btnCancelarEdicao.hidden = false;
+  btnCancelar.hidden = false;
   mostrarStatus("", "info");
   form.scrollIntoView({ behavior: "smooth", block: "center" });
   titulo.focus();
@@ -81,9 +81,9 @@ function renderizar(avisos: Aviso[]): void {
       criar("span", a.geral ? "tag tag-geral" : "tag", a.geral ? "Geral" : a.regiao?.nome ?? "Região")
     );
 
-    const btnEditar = criar("button", "btn", "Editar") as HTMLButtonElement;
+    const btnEditar = criar("button", "btn btn-sec", "Editar") as HTMLButtonElement;
     btnEditar.type = "button";
-    btnEditar.addEventListener("click", () => iniciarEdicaoAviso(a));
+    btnEditar.addEventListener("click", () => iniciarEdicao(a));
     rodape.appendChild(btnEditar);
 
     const btn = criar("button", "btn btn-perigo", "Apagar") as HTMLButtonElement;
@@ -93,7 +93,7 @@ function renderizar(avisos: Aviso[]): void {
       btn.disabled = true;
       try {
         await apagarAviso(a.documentId);
-        if (avisoEmEdicao === a.documentId) cancelarEdicaoAviso();
+        if (avisoEmEdicao === a.documentId) cancelarEdicao();
         mostrarStatus("Aviso apagado.", "ok");
         await recarregarLista();
       } catch (e) {
@@ -129,7 +129,7 @@ form.addEventListener("submit", async (ev) => {
     return;
   }
   btnSalvar.disabled = true;
-  btnCancelarEdicao.disabled = true;
+  btnCancelar.disabled = true;
   try {
     const dados = {
       titulo: t,
@@ -139,24 +139,24 @@ form.addEventListener("submit", async (ev) => {
     };
     if (avisoEmEdicao === null) {
       await criarAviso(dados);
-      cancelarEdicaoAviso();
+      cancelarEdicao();
       mostrarStatus("Aviso criado com sucesso.", "ok");
     } else {
       await atualizarAviso(avisoEmEdicao, dados);
-      cancelarEdicaoAviso();
-      mostrarStatus("Aviso atualizado com sucesso.", "ok");
+      cancelarEdicao();
+      mostrarStatus("Aviso atualizado.", "ok");
     }
     await recarregarLista();
   } catch (e) {
     tratarErro(e);
   } finally {
     btnSalvar.disabled = false;
-    btnCancelarEdicao.disabled = false;
+    btnCancelar.disabled = false;
   }
 });
 
-btnCancelarEdicao.addEventListener("click", () => {
-  cancelarEdicaoAviso();
+btnCancelar.addEventListener("click", () => {
+  cancelarEdicao();
   mostrarStatus("", "info");
 });
 
