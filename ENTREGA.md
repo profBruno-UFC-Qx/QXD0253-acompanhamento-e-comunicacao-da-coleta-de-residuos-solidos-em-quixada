@@ -45,7 +45,6 @@ O visitante vê regiões e cronogramas. O usuário logado também vê avisos e a
 caminhão. O coletor inicia e encerra coletas enviando a posição. O administrador cria,
 edita e apaga avisos e regiões.
 
-## :robot: Uso de ferramentas de Inteligência Artificial
 
 ## :robot: Uso de ferramentas de Inteligência Artificial
 
