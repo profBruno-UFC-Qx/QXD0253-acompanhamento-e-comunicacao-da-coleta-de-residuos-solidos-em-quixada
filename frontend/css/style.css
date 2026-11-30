@@ -1,5 +1,13 @@
 :root {
+    --bs-body-bg: #F4F7F5;
     --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.btn-primary {
+    --bs-btn-bg: #1B7F4B;
+    --bs-btn-border-color: #1B7F4B;
+    --bs-btn-hover-bg: #14603A;
+    --bs-btn-hover-border-color: #14603A;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -13,8 +21,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .pagina-inicial {
     margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #f3f6f4;
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: #F4F7F5;
     color: #1f2d27;
 }
 
@@ -23,7 +31,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .pagina-inicial header {
-    background: #2e7d32;
+    background: #1B7F4B;
     color: white;
     padding: 16px;
     display: flex;
@@ -40,7 +48,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .pagina-inicial header a {
     background: white;
-    color: #2e7d32;
+    color: #1B7F4B;
     padding: 8px 16px;
     border-radius: 6px;
     text-decoration: none;
@@ -108,7 +116,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .pagina-inicial .coleta a {
-    color: #2e7d32;
+    color: #1B7F4B;
+}
+
+.mapa {
+    width: 100%;
+    height: 260px;
+    border: 0;
+    border-radius: 6px;
+    margin-top: 8px;
 }
 
 .pagina-inicial footer {
@@ -126,7 +142,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .pagina-inicial header button {
     background: white;
-    color: #2e7d32;
+    color: #1B7F4B;
     padding: 8px 16px;
     border: none;
     border-radius: 6px;

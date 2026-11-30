@@ -4,13 +4,18 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f3f6f4;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: #F4F7F5;
   color: #1f2d27;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+}
+
 header {
-  background: #2e7d32;
+  background: #1B7F4B;
   color: #fff;
   padding: 12px 16px;
   display: flex;
@@ -76,7 +81,7 @@ textarea {
   font: inherit;
   border: 0;
   border-radius: 6px;
-  background: #2e7d32;
+  background: #1B7F4B;
   color: #fff;
   cursor: pointer;
 }
@@ -88,7 +93,7 @@ textarea {
 
 .btn-sec {
   background: #fff;
-  color: #2e7d32;
+  color: #1B7F4B;
   border: 1px solid #fff;
 }
 
