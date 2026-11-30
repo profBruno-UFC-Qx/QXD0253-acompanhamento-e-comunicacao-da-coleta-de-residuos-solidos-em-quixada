@@ -1,0 +1,12 @@
+:root {
+  --bs-body-bg: #F4F7F5;
+  --bs-success: #1B7F4B;
+  --bs-success-rgb: 27, 127, 75;
+  --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+}
+.btn-success {
+  --bs-btn-bg: #1B7F4B;
+  --bs-btn-border-color: #1B7F4B;
+  --bs-btn-hover-bg: #14603A;
+  --bs-btn-hover-border-color: #14603A;
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>Coleta de Lixo de Quixadá</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header-actions.css">
+</head>
+<body class="pagina-inicial">
+    <header>
+        <h1>Coleta de Lixo de Quixadá</h1>
+        <nav class="header-actions">
+            <a href="login.html" id="entrar">Entrar</a>
+            <a href="avisos.html" id="avisos" hidden>Avisos</a>
+            <a href="admin.html" id="admin" hidden>Administração</a>
+            <a href="coletor.html" id="coletor" hidden>Coletor</a>
+            <button id="sair" type="button" hidden>Sair</button>
+        </nav>
+    </header>
+
+    <main>
+        <span>Olá, <strong id="username"></strong></span>
+        <p>Consulte os dias e horários da coleta de lixo na sua região.</p>
+
+        <section class="painel">
+            <h2>Cronograma de coleta</h2>
+            
+            <label for="regiao">Escolha sua região</label>
+            <select id="regiao">
+                <option value="">Selecione sua região</option>
+            </select>
+
+            <p id="msg"></p>
+
+            <table id="tabela">
+                <thead>
+                    <tr>
+                        <th>Dia da semana</th>
+                        <th>Horário</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo"></tbody>
+            </table>
+        </section>
+
+        <section class="painel">
+            <h2>Onde está o caminhão?</h2>
+            <p id="msg-caminhao"></p>
+            <div id="coletas"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Coleta de Lixo de Quixadá</p>
+    </footer>
+
+    <script type="module" src="dist/cronograma.js"></script>
+    <script type="module" src="dist/localizacao.js"></script>
+    <script type="module" src="dist/menu.js"></script>
+</body>
+</html>

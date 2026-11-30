@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <title>Administrador - Coleta de Lixo de Quixadá</title>
+  <link rel="stylesheet" href="css/avisos.css">
+  <link rel="stylesheet" href="css/header-actions.css">
+</head>
+<body>
+  <header>
+    <h1>Painel do administrador</h1>
+    <nav class="header-actions">
+      <a href="index.html">Início</a>
+      <button id="btn-sair" class="btn btn-sec" type="button">Sair</button>
+    </nav>
+  </header>
+  <main>
+    <p id="status" class="status info" role="alert" hidden></p>
+
+    <div id="conteudo" hidden>
+      <section class="painel">
+        <h2>Novo aviso</h2>
+        <form id="form-aviso">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" maxlength="120" required>
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" required></textarea>
+
+          <label class="check"><input type="checkbox" id="geral"> Aviso geral (todas as regiões)</label>
+
+          <label for="regiao">Região</label>
+          <select id="regiao">
+            <option value="">Selecione a região</option>
+          </select>
+
+          <p>
+            <button id="btn-salvar" class="btn" type="submit">Publicar aviso</button>
+            <button id="btn-cancelar" class="btn btn-sec" type="button" hidden>Cancelar edição</button>
+          </p>
+        </form>
+      </section>
+
+      <section class="painel">
+        <h2>Regiões</h2>
+        <form id="regiao-form">
+          <label for="regiao-nome">Nome</label>
+          <input id="regiao-nome" type="text" required>
+          <label for="regiao-descricao">Descrição</label>
+          <input id="regiao-descricao" type="text">
+          <button type="submit" id="regiao-salvar" class="btn">Salvar região</button>
+          <button type="button" id="regiao-cancelar" class="btn btn-sec" hidden>Cancelar</button>
+        </form>
+        <p id="regiao-msg" class="status" role="alert" hidden></p>
+        <ul id="regiao-lista"></ul>
+      </section>
+
+      <h2>Avisos publicados</h2>
+      <ul id="lista-avisos"></ul>
+    </div>
+  </main>
+  <script type="module" src="dist/admin.js"></script>
+  <script type="module" src="dist/admin-regioes.js"></script>
+</body>
+</html>
