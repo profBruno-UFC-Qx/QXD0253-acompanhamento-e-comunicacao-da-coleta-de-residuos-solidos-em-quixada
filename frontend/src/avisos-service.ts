@@ -6,6 +6,12 @@ export interface Regiao {
   id: number;
   documentId: string;
   nome: string;
+  descricao?: string | null;
+}
+
+export interface DadosRegiao {
+  nome: string;
+  descricao: string | null;
 }
 
 export interface Aviso {
@@ -29,6 +35,18 @@ export interface NovoAviso {
 export async function listarRegioes(): Promise<Regiao[]> {
   const r = await chamarAPI("/regioes?sort=nome:asc&pagination[pageSize]=100");
   return r.data as Regiao[];
+}
+
+export async function criarRegiao(dados: DadosRegiao): Promise<void> {
+  await chamarAPI("/regioes", "POST", { data: dados });
+}
+
+export async function atualizarRegiao(documentId: string, dados: DadosRegiao): Promise<void> {
+  await chamarAPI(`/regioes/${encodeURIComponent(documentId)}`, "PUT", { data: dados });
+}
+
+export async function apagarRegiao(documentId: string): Promise<void> {
+  await chamarAPI(`/regioes/${encodeURIComponent(documentId)}`, "DELETE");
 }
 
 export async function listarAvisos(): Promise<Aviso[]> {

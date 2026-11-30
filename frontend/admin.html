@@ -42,10 +42,25 @@
         </form>
       </section>
 
+      <section class="cartao">
+        <h2>Regiões</h2>
+        <form id="regiao-form">
+          <label for="regiao-nome">Nome</label>
+          <input id="regiao-nome" type="text" required>
+          <label for="regiao-descricao">Descrição</label>
+          <input id="regiao-descricao" type="text">
+          <button type="submit" id="regiao-salvar" class="btn">Salvar região</button>
+          <button type="button" id="regiao-cancelar" class="btn btn-sec" hidden>Cancelar</button>
+        </form>
+        <p id="regiao-msg" class="status" role="alert" hidden></p>
+        <ul id="regiao-lista"></ul>
+      </section>
+
       <h2>Avisos publicados</h2>
       <ul id="lista-avisos"></ul>
     </div>
   </main>
   <script type="module" src="dist/admin.js"></script>
+  <script type="module" src="dist/admin-regioes.js"></script>
 </body>
 </html>
